@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Parisien - Actualités en direct</title>
+    <style>
+        :root { --red: #c8102e; --blue: #0066b3; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f4; color: #222; }
+        .header-top { background: var(--blue); color: white; padding: 15px 20px; text-align: center; }
+        .logo { font-size: 2.9em; font-weight: 900; letter-spacing: 1.5px; }
+        .header-bottom { background: var(--red); color: white; padding: 10px 20px; text-align: center; font-weight: 600; }
+        .date-bar { background: #f8f8f8; text-align: center; padding: 8px; font-size: 0.95em; color: #555; }
+        .live-clock { color: var(--red); font-weight: bold; }
+        nav { background: #222; padding: 12px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; }
+        nav a { color: white; margin: 0 14px; text-decoration: none; font-weight: 500; }
+        .search-container { flex: 1; max-width: 420px; position: relative; }
+        #search-input { width: 100%; padding: 11px 15px 11px 42px; border: none; border-radius: 30px; font-size: 15px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 25px 20px; }
+        
+        /* Dernière minute */
+        .breaking-news {
+            background: var(--red); color: white; padding: 15px 20px; margin-bottom: 25px; border-radius: 8px;
+        }
+        .breaking-news h2 { margin: 0 0 10px 0; font-size: 1.4em; }
+        .breaking-item { background: rgba(255,255,255,0.15); padding: 10px 15px; margin: 8px 0; border-radius: 6px; border-left: 4px solid white; }
+        
+        .hero { background: white; padding: 28px; margin-bottom: 40px; border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,0.1); border-left: 7px solid var(--red); }
+        .hero h1 { color: var(--red); font-size: 1.85em; }
+        .hero img { width: 100%; max-height: 500px; object-fit: cover; border-radius: 8px; margin-top: 18px; }
+        
+        .section { margin-bottom: 50px; }
+        .section h2 { color: var(--red); border-bottom: 4px solid var(--red); padding-bottom: 10px; margin-bottom: 22px; font-size: 1.65em; }
+        
+        .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; }
+        .article { background: white; padding: 22px; border-radius: 10px; box-shadow: 0 3px 14px rgba(0,0,0,0.08); transition: transform 0.2s; border-top: 5px solid var(--red); }
+        .article:hover { transform: translateY(-5px); }
+        .article h3 { margin-top: 0; color: #1a1a1a; font-size: 1.22em; }
+        .article .meta { font-size: 0.88em; color: #555; margin-bottom: 10px; }
+        .article .excerpt { color: #444; }
+        .article .category { display: inline-block; background: #c8102e; color: white; font-size: 0.78em; padding: 4px 11px; border-radius: 20px; margin-bottom: 12px; font-weight: 500; }
+        .world { border-top: 5px solid var(--blue); }
+        .world .category { background: var(--blue); }
+        
+        .rss-section { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 14px rgba(0,0,0,0.08); }
+        .rss-item { padding: 12px 0; border-bottom: 1px solid #eee; }
+        .rss-item:last-child { border-bottom: none; }
+        
+        footer { background: #222; color: white; text-align: center; padding: 32px 20px; margin-top: 55px; }
+        button { background: var(--red); color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        button:hover { background: #a00c22; }
+    </style>
+</head>
+<body>
+    <div class="header-top"><div class="logo">Le Parisien</div></div>
+    <div class="header-bottom">Aujourd'hui en France • Paris &amp; le monde</div>
+    <div class="date-bar">Mercredi 5 août 2026 — <span class="live-clock" id="live-clock"></span> • Mises à jour en direct</div>
+
+    <nav>
+        <div>
+            <a href="#">Accueil</a>
+            <a href="#derniere-minute">Dernière minute</a>
+            <a href="#monde">Dans le monde</a>
+        </div>
+        <div class="search-container">
+            <span style="position:absolute; left:16px; top:50%; transform:translateY(-50%);">🔍</span>
+            <input type="text" id="search-input" placeholder="Rechercher..." onkeyup="filterArticles()">
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- DERNIÈRE MINUTE -->
+        <div class="breaking-news" id="derniere-minute">
+            <h2>🔴 DERNIÈRE MINUTE</h2>
+            <div id="breaking-list">
+                <div class="breaking-item"><strong>11:45</strong> – Ashley Fournier, 39 ans : nouveaux éléments dans l’enquête du 12e</div>
+                <div class="breaking-item"><strong>11:12</strong> – Incendie maîtrisé à Belleville</div>
+            </div>
+            <button onclick="addBreakingNews()" style="margin-top:10px;">+ Nouvelle alerte</button>
+        </div>
+
+        <!-- HERO -->
+        <div class="hero">
+            <span class="update-badge">DERNIÈRE HEURE • 05 août 2026 à 6h00</span>
+            <h1>Agression dans le 12e : une dame nommée Ashley Fournier,d’une trentaine d’années, a été retrouvée inconsciente dans la rue aux alentours de 4 heures du matin. Selon les premiers éléments de l’enquête, elle a été violée par plusieurs individus non identifiés avant d’être rouée de coups.
+Alertés par des cris, des riverains ont découvert la victime et ont immédiatement appelé les secours. Prise en charge par le SAMU, Ashley Fournier a été transportée en urgence vers un hôpital parisien. Son état de santé reste inquiétant, selon les médecins qui la suivent.
+La Brigade criminelle de la Police judiciaire a été saisie. Une enquête est ouverte pour viol aggravé en réunion et violences volontaires. « La police met tout en œuvre pour identifier et interpeller les auteurs de cet acte odieux », a indiqué une source proche de l’enquête. Les caméras de vidéosurveillance du secteur sont activement exploitées et des prélèvements ont été réalisés sur les lieux.
+Les habitants du quartier sont sous le choc et expriment leur colère face à cette nouvelle agression. Les autorités lancent un appel à témoins : toute personne disposant d’informations est priée de contacter le commissariat du 12e arrondissement ou de composer le 17.</h1>
+            <p class="meta"><strong>Paris, 12e arrondissement</strong></p>
+            <p>Une dame nommée Ashley Fournier, 39 ans, a été retrouvée grièvement blessée. L’enquête progresse.</p>
+            <img src="https://static.actu.fr/uploads/2022/06/5232c2f740ecf092f1b2928b0999e9ce2c266501.jpg" alt="Paris">
+        </div>
+
+        <!-- Dans le monde -->
+        <div class="section" id="monde">
+            <h2>Dans le monde • Mises à jour permanentes</h2>
+            <div class="articles-grid">
+                <div class="article world" data-title="USA élections" data-text="usa elections">
+                    <span class="category">International</span>
+                    <h3>États-Unis : campagne présidentielle très tendue</h3>
+                    <p class="meta">05 août 2026 • Washington</p>
+                    <p class="excerpt">Les candidats multiplient les meetings dans les États-clés.</p>
+                </div>
+                <div class="article world" data-title="Chine économie" data-text="chine economie">
+                    <span class="category">International</span>
+                    <h3>Chine : croissance économique en ralentissement</h3>
+                    <p class="meta">04 août 2026 • Pékin</p>
+                    <p class="excerpt">Nouvelles mesures de soutien annoncées.</p>
+                </div>
+                <!-- Ajoute les autres articles du monde ici (UK, Japon, Brésil, Inde, Russie, etc.) comme dans les versions précédentes -->
+            </div>
+        </div>
+
+        <!-- Flux RSS simulé -->
+        <div class="section">
+            <h2>Flux RSS • Actualités en direct</h2>
+            <div class="rss-section">
+                <div id="rss-feed">
+                    <div class="rss-item"><strong>19:45</strong> – Ashley Fournier : nouveaux témoignages</div>
+                    <div class="rss-item"><strong>19:12</strong> – Incendie à Belleville maîtrisé</div>
+                </div>
+                <button onclick="addRSSItem()" style="margin-top:15px;">+ Nouveau titre RSS</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p><strong>Le Parisien</strong> — Nouveaux articles ajoutés chaque jour • Simulation temps réel</p>
+    </footer>
+
+    <script>
+        // Horloge live
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-clock').innerHTML = now.toLocaleTimeString('fr-FR');
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function addBreakingNews() {
+            const list = document.getElementById('breaking-list');
+            const newItem = document.createElement('div');
+            newItem.className = 'breaking-item';
+            newItem.innerHTML = `<strong>Maintenant</strong><br>Nouvelle alerte : Mise à jour sur l’affaire Ashley Fournier`;
+            list.prepend(newItem);
+        }
+
+        function addRSSItem() {
+            const feed = document.getElementById('rss-feed');
+            const newItem = document.createElement('div');
+            newItem.className = 'rss-item';
+            const time = new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+            newItem.innerHTML = `<strong>${time}</strong> – Nouvelle actualité en direct`;
+            feed.prepend(newItem);
+        }
+
+        function filterArticles() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
+            const articles = document.querySelectorAll('.article');
+            let visibleCount = 0;
+            articles.forEach(article => {
+                const title = article.getAttribute('data-title').toLowerCase();
+                const text = article.getAttribute('data-text').toLowerCase();
+                if (title.includes(searchTerm) || text.includes(searchTerm)) {
+                    article.style.display = '';
+                    visibleCount++;
+                } else {
+                    article.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
